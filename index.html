@@ -6,16 +6,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#FBF8F2">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>L’Atelier de Gigi</title>
 <meta property="og:title" content="L’Atelier de Gigi">
-<meta property="og:description" content="Douze mois de dégustation de vin sans alcool, une box par mois. Un kit cadeau de ta boubou.">
+<meta property="og:description" content="Douze mois de dégustations de vin sans alcool, une box par mois. Un kit cadeau de ta boubou.">
 <meta property="og:image" content="https://kimpetit333.github.io/atelier-gigi/icon-512.png">
 <meta property="og:url" content="https://kimpetit333.github.io/atelier-gigi/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<title>L’Atelier de Gigi</title>
+<meta name="twitter:title" content="L’Atelier de Gigi">
+<meta name="twitter:description" content="Douze mois de dégustations de vin sans alcool, une box par mois. Un kit cadeau de ta boubou.">
+<meta name="twitter:image" content="https://kimpetit333.github.io/atelier-gigi/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
   :root{
     --nuit:#FBF8F2; --nuit-clair:#FFFFFF; --nuit-champ:#F7F0E7;
@@ -30,6 +33,7 @@
     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
     background:var(--nuit); color:var(--creme);
     line-height:1.5; font-size:16px;
+    padding-top:env(safe-area-inset-top);
     padding-bottom:env(safe-area-inset-bottom);
   }
   #app{max-width:520px;margin:0 auto;padding:0 16px 60px;}
@@ -1525,7 +1529,9 @@ function importJSON(input){
 renderHome();
 </script>
 <script>
-if('serviceWorker' in navigator && location.protocol === 'https:'){ try{ navigator.serviceWorker.register('sw.js'); }catch(e){} }
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
 </script>
 </body>
 </html>
