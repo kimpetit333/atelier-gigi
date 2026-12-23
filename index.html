@@ -407,6 +407,7 @@
   .notif-ico{width:38px;height:38px;min-width:38px;border-radius:50%;background:#F8E9DC;display:inline-flex;align-items:center;justify-content:center;font-size:18px;}
   .notif-t{font-weight:800;font-size:15.5px;color:var(--creme);}
   .notif-from{font-size:12px;color:var(--creme-doux);font-style:italic;}
+.notif-time{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--creme-doux);padding-top:3px;}
   .notif-x{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:var(--creme);}
   @media (prefers-reduced-motion: reduce){
     .rise,.seal,.pin-pulse{animation:none;}
@@ -865,7 +866,7 @@ function renderHome(){
         <div class="month-row">
           <div class="grow">
             <div class="month-name">${esc(box.label)} <span class="badge-done${full ? ' full' : ''}">${full ? '✓ Box validée' : dcount + '/' + cnt + ' dégustées'}</span></div>
-            <div class="month-hint">${esc(box.m.terroir || 'Trois bouteilles, trois histoires.')}${full ? ' ✦' : ''} <span class="lesson-chip">· ${L[0]} ${L[1]}</span></div>
+            <div class="month-hint">${esc(box.m.terroir || 'Quatre bouteilles, quatre histoires.')}${full ? ' ✦' : ''} <span class="lesson-chip">· ${L[0]} ${L[1]}</span></div>
           </div>
           ${full ? '<span class="done-medal">✓</span>' : '<span style="color:var(--or);font-size:20px">›</span>'}
         </div>
@@ -1595,99 +1596,99 @@ function importJSON(input){
 /* ---------- notifications de ta bichette ---------- */
 const NOTIFS = [
   /* — Noël 2026 : la mise en bouche — */
-  {id:'bienvenue', d:'2026-12-17', ico:'🎁', t:'Bienvenue dans ton atelier, Gigi !',
+  {id:'bienvenue', d:'2026-12-24', h:'20:00', ico:'🎁', t:'Bienvenue dans ton atelier, Gigi !',
    x:"C’est moi, Kim, ta bichette. Ton cadeau t’attend : douze mois de vin sans alcool, une box par mois, un Guide pour tout comprendre, et de la place pour tes notes. On commence à Noël. Fais comme chez toi !"},
-  {id:'double-cadeau', d:'2026-12-24', ico:'🎁', t:'Deux box pour les fêtes !',
+  {id:'double-cadeau', d:'2026-12-24', h:'20:12', ico:'🎁', t:'Deux box pour les fêtes !',
    x:"Ta bichette gâte pour Noël : avec le Prélude, tu reçois aussi la box de janvier, tout de suite. Garde-la pour le 1er janvier... ou casse son sceau quand tu veux : c’est ton atelier !"},
-  {id:'noel', d:'2026-12-25', ico:'🎄', t:'Joyeux Noël, Gigi !',
+  {id:'noel', d:'2026-12-25', h:'09:07', ico:'🎄', t:'Joyeux Noël, Gigi !',
    x:"Joyeux Noël de la part de ta bichette ! J’espère que l’Atelier t’a plu hier soir : quatre bouteilles dans le Prélude, dont un petit cadeau bonus. Aujourd’hui, on trinque, on savoure, on prend le temps. À ta santé !"},
-  {id:'prelude-verdict', d:'2026-12-29', ico:'💬', t:'Alors, ça dit quoi ?',
+  {id:'prelude-verdict', d:'2026-12-29', h:'19:45', ico:'💬', t:'Alors, ça dit quoi ?',
    x:"Tu as pu goûter certains vins du Prélude ? Raconte-moi : lequel t’a le plus surpris ? Note tes impressions dans les fiches, et si l’une des quatre mérite ton coup de cœur, tu sais où le mettre !"},
-  {id:'reveillon-bonne-annee', d:'2026-12-31', ico:'✨', t:'L’atelier ne s’arrête jamais',
+  {id:'reveillon-bonne-annee', d:'2026-12-31', h:'23:52', ico:'✨', t:'L’atelier ne s’arrête jamais',
    x:"L’année se termine, mais la tienne commence : la box de janvier t’attend, à ouvrir ce soir, demain, quand tu voudras. Bonne année, Gigi. On se retrouve en 2027 pour le premier mois de dégustation !"},
   /* — Janvier : le Val de Loire, la méthode des cinq temps — */
-  {id:'janvier-1', d:'2027-01-01', ico:'🥂', t:'C’est le jour : box de janvier !',
+  {id:'janvier-1', d:'2027-01-01', h:'00:05', ico:'🥂', t:'C’est le jour : box de janvier !',
    x:"Nouvel an, nouvelle box ! Celle de janvier, tu la tiens déjà depuis Noël : si le sceau tient encore, c’est le moment de le casser. Un terroir à explorer, une leçon à retenir, trois bouteilles à goûter. À ton palais !"},
-  {id:'janvier-2', d:'2027-01-15', ico:'🖐️', t:'Cinq temps, un verre',
+  {id:'janvier-2', d:'2027-01-15', h:'15:23', ico:'🖐️', t:'Cinq temps, un verre',
    x:"Un mois pour apprivoiser la méthode des cinq temps : préparer, regarder, sentir, goûter, savourer. Lequel te manque-t-il encore ? Moi, je garde un faible pour le cinquième : la finale, c’est elle qui reste quand tout le reste est parti."},
-  {id:'janvier-3', d:'2027-01-28', ico:'🍷', t:'Verdict sur la Loire ?',
+  {id:'janvier-3', d:'2027-01-28', h:'20:17', ico:'🍷', t:'Verdict sur la Loire ?',
    x:"Trois bouteilles du Val de Loire plus tard, où en es-tu ? Le Sauvignon de Touraine, le Melon du Nantais, le Pinot Noir : dis-moi lequel tu referais. La box de février arrive dans quelques jours !"},
   /* — Février : le Languedoc, les tanins — */
-  {id:'fevrier-1', d:'2027-02-01', ico:'📦', t:'La box de février est là !',
+  {id:'fevrier-1', d:'2027-02-01', h:'10:02', ico:'📦', t:'La box de février est là !',
    x:"Un mois nouveau, un terroir qui sent le thym : bienvenue dans le Languedoc, entre garrigue et Côtes de Thongue. Ce mois-ci, on apprend à palper les tanins. Ouvre quand tu veux !"},
-  {id:'fevrier-2', d:'2027-02-14', ico:'🍇', t:'Velours ou granuleux ?',
+  {id:'fevrier-2', d:'2027-02-14', h:'15:36', ico:'🍇', t:'Velours ou granuleux ?',
    x:"La question du mois, à poser à chaque gorgée de rouge : les tanins sont-ils de velours ou de sable fin ? Amuse-toi à comparer d’une bouteille à l’autre, c’est le jeu du mois de ta bichette !"},
-  {id:'fevrier-3', d:'2027-02-27', ico:'💭', t:'Ton mot pour février ?',
+  {id:'fevrier-3', d:'2027-02-27', h:'19:58', ico:'💭', t:'Ton mot pour février ?',
    x:"Si tu devais résumer février en un seul mot, ce serait lequel ? Note-le sur la fiche de la bouteille qui te l’a inspiré. Et prépare-toi : mars part en Allemagne !"},
   /* — Mars : l’Allemagne, l’acidité — */
-  {id:'mars-1', d:'2027-03-01', ico:'✈️', t:'Direction l’Allemagne !',
+  {id:'mars-1', d:'2027-03-01', h:'09:54', ico:'✈️', t:'Direction l’Allemagne !',
    x:"La box de mars traverse le Rhin : pays de Bade et Palatinat, deux régions qui comptent parmi les champions du vin sans alcool. Au programme, la leçon qui fait saliver. Littéralement."},
-  {id:'mars-2', d:'2027-03-15', ico:'🍋', t:'Qu’est-ce qui te fait saliver ?',
+  {id:'mars-2', d:'2027-03-15', h:'15:12', ico:'🍋', t:'Qu’est-ce qui te fait saliver ?',
    x:"L’acidité ne se devine pas : elle se reconnaît à la salivation, sur les côtés de la langue. Un petit clin d’œil de ta bichette pour tes dégustations de la semaine."},
-  {id:'mars-3', d:'2027-03-28', ico:'🗺️', t:'Retour d’Allemagne',
+  {id:'mars-3', d:'2027-03-28', h:'20:28', ico:'🗺️', t:'Retour d’Allemagne',
    x:"Trois bouteilles allemandes plus tard, laquelle était la plus vive, la plus tendue ? Ton palais a-t-il un préféré entre Bade et Palatinat ? Avril file vers l’Espagne, prépare tes valises !"},
   /* — Avril : l’Espagne, les accords — */
-  {id:'avril-1', d:'2027-04-01', ico:'🇪🇸', t:'Olé, la box d’avril !',
+  {id:'avril-1', d:'2027-04-01', h:'10:06', ico:'🇪🇸', t:'Olé, la box d’avril !',
    x:"Cap sur l’Espagne ! Ce mois-ci, les bouteilles aiment la table : la leçon du mois, ce sont les accords. Que sers-tu avec ça ?"},
-  {id:'avril-2', d:'2027-04-16', ico:'🍽️', t:'Un plat, un verre',
+  {id:'avril-2', d:'2027-04-16', h:'14:51', ico:'🍽️', t:'Un plat, un verre',
    x:"Petit défi de ta bichette : ce week-end, essaie un accord inattendu et note ce que ça change. Un vin peut se transformer quand le plat est juste. Bon appétit !"},
-  {id:'avril-3', d:'2027-04-28', ico:'🧳', t:'L’Espagne s’achève',
+  {id:'avril-3', d:'2027-04-28', h:'20:19', ico:'🧳', t:'L’Espagne s’achève',
    x:"Derniers verres espagnols avant le départ : lequel servirais-tu avec un dernier plat ? Moi, j’attends mai avec impatience : l’Italie arrive !"},
   /* — Mai : l’Italie, la chaleur du sud — */
-  {id:'mai-1', d:'2027-05-01', ico:'🇮🇹', t:'Benvenuti en Italie !',
+  {id:'mai-1', d:'2027-05-01', h:'09:47', ico:'🇮🇹', t:'Benvenuti en Italie !',
    x:"La box de mai prend la route de l’Italie : la chaleur du sud dans le verre, des cépages qui sentent le soleil. À déguster en terrasse, si le ciel veut bien."},
-  {id:'mai-2', d:'2027-05-14', ico:'☀️', t:'Les yeux fermés',
+  {id:'mai-2', d:'2027-05-14', h:'15:30', ico:'☀️', t:'Les yeux fermés',
    x:"Le jeu du mois : goûte un des vins italiens les yeux fermés. Si tu sens la maturité du fruit, la chaleur dorée, c’est gagné. Raconte-moi si tu as reconnu le sud !"},
-  {id:'mai-3', d:'2027-05-27', ico:'🌿', t:'Ciao Italia !',
+  {id:'mai-3', d:'2027-05-27', h:'20:08', ico:'🌿', t:'Ciao Italia !',
    x:"Fin du séjour italien : quelle bouteille t’emmènerait en vacances demain ? Écris-le dans tes impressions. Juin nous attend déjà, du côté de l’Autriche."},
   /* — Juin : l’Autriche, le bois — */
-  {id:'juin-1', d:'2027-06-01', ico:'🇦🇹', t:'Grüß Gott, l’Autriche !',
+  {id:'juin-1', d:'2027-06-01', h:'10:14', ico:'🇦🇹', t:'Grüß Gott, l’Autriche !',
    x:"La box de juin s’ouvre au bord du lac de Neusiedl. Ce mois-ci, on parle du bois : celui qui habille le vin, celui qui le flatte. Nu ou habillé ?"},
-  {id:'juin-2', d:'2027-06-15', ico:'🪵', t:'Nu ou habillé ?',
+  {id:'juin-2', d:'2027-06-15', h:'15:41', ico:'🪵', t:'Nu ou habillé ?',
    x:"Quand un vin a dormi en fût, il garde des vanilles et des toastés discrets. Le jeu du mois : reconnais-tu l’habit du bois, ou préfères-tu le vin nu ? Ton verdict m’intéresse !"},
-  {id:'juin-3', d:'2027-06-28', ico:'🎻', t:'Adieu l’Autriche',
+  {id:'juin-3', d:'2027-06-28', h:'19:52', ico:'🎻', t:'Adieu l’Autriche',
    x:"Trois bouteilles autrichiennes plus tard, laquelle garderais-tu pour une soirée d’été ? Juillet dévoile la coulisse du vin sans alcool, et c’est ma leçon préférée de l’année !"},
   /* — Juillet : la coulisse, l’étiquette — */
-  {id:'juillet-1', d:'2027-07-01', ico:'🧪', t:'La coulisse se dévoile',
+  {id:'juillet-1', d:'2027-07-01', h:'09:56', ico:'🧪', t:'La coulisse se dévoile',
    x:"La box de juillet rentre en France, entre Gard et Biterrois. Et ce mois-ci, on lève le rideau : d’où viennent ces vins sans alcool, que raconte l’étiquette ? Ma partie préférée du spectacle."},
-  {id:'juillet-2', d:'2027-07-15', ico:'🏷️', t:'Que lit-on sur l’étiquette ?',
+  {id:'juillet-2', d:'2027-07-15', h:'15:18', ico:'🏷️', t:'Que lit-on sur l’étiquette ?',
    x:"Petit entraînement de ta bichette : avant d’ouvrir la prochaine bouteille, lis l’étiquette en entier. 0,0 % ou moins de 0,5 % ? Le Guide t’aide à déchiffrer, tu verras, c’est devenu un jeu."},
-  {id:'juillet-3', d:'2027-07-28', ico:'🫧', t:'Bientôt des bulles !',
+  {id:'juillet-3', d:'2027-07-28', h:'20:31', ico:'🫧', t:'Bientôt des bulles !',
    x:"On approche de la mi-parcours, Gigi : sept mois déjà. Août arrive avec ses bulles, du Gard jusqu’à Copenhague. Garde une place au frais dans ton frigo !"},
   /* — Août : les bulles — */
-  {id:'aout-1', d:'2027-08-01', ico:'🫧', t:'La box des bulles !',
+  {id:'aout-1', d:'2027-08-01', h:'10:08', ico:'🫧', t:'La box des bulles !',
    x:"Août fait sauter les bouchons : trois pétillants, du Gard à Béziers jusqu’à Copenhague. Sers-les bien frais, et regarde le cordon de bulles monter dans le verre. Santé !"},
-  {id:'aout-2', d:'2027-08-15', ico:'🥂', t:'Fine ou sautillante ?',
+  {id:'aout-2', d:'2027-08-15', h:'15:27', ico:'🥂', t:'Fine ou sautillante ?',
    x:"Le jeu du mois, verre en main : tes bulles sont-elles fines et régulières, ou sautillantes et gouleyantes ? Il n’y a pas de mauvaise réponse, seulement des préférences. La mienne ? Je ne te la dirai pas !"},
-  {id:'aout-3', d:'2027-08-27', ico:'🌾', t:'Fin de l’été des bulles',
+  {id:'aout-3', d:'2027-08-27', h:'20:22', ico:'🌾', t:'Fin de l’été des bulles',
    x:"Le mois des bulles se referme : laquelle a fait la plus belle mousse ? Septembre revient vers l’Alsace et le Palatinat, avec des parfums à couper le souffle. Promis !"},
   /* — Septembre : le parfum — */
-  {id:'septembre-1', d:'2027-09-01', ico:'🌹', t:'Le mois des parfums',
+  {id:'septembre-1', d:'2027-09-01', h:'09:49', ico:'🌹', t:'Le mois des parfums',
    x:"La box de septembre traverse à nouveau le Rhin : Alsace et Palatinat, les pays des cépages parfumés. Ce mois-ci, le nez mène la danse. Suis-le !"},
-  {id:'septembre-2', d:'2027-09-16', ico:'👃', t:'Trois flairés',
+  {id:'septembre-2', d:'2027-09-16', h:'15:35', ico:'👃', t:'Trois flairés',
    x:"Un conseil de ta bichette pour tes dégustations : un premier flairé sans tourner le verre, un deuxième en l’ayant fait tourner. Les images viennent toutes seules : rose, litchi, épices. Écris-les !"},
-  {id:'septembre-3', d:'2027-09-28', ico:'🍂', t:'L’automne des parfums',
+  {id:'septembre-3', d:'2027-09-28', h:'19:57', ico:'🍂', t:'L’automne des parfums',
    x:"Ton nez a-t-il reconnu le parfum du mois ? Note ton arôme préféré dans tes fiches. Octobre part en Bourgogne, et c’est un très grand mois : le sol dans le verre."},
   /* — Octobre : le terroir — */
-  {id:'octobre-1', d:'2027-10-01', ico:'🪨', t:'La Bourgogne t’attend !',
+  {id:'octobre-1', d:'2027-10-01', h:'10:04', ico:'🪨', t:'La Bourgogne t’attend !',
    x:"La box d’octobre débarque en Bourgogne et en Beaujolais : le mois où le mot terroir cesse d’être du jargon pour devenir une sensation. Calcaire ou granit, tu vas voir de tes papilles."},
-  {id:'octobre-2', d:'2027-10-15', ico:'🏰', t:'Deux sols, deux verres',
+  {id:'octobre-2', d:'2027-10-15', h:'15:15', ico:'🏰', t:'Deux sols, deux verres',
    x:"Le jeu du mois : compare les deux vins de la même maison. Ce qui les sépare, c’est le sol, rien d’autre. Plutôt la droiture du calcaire, ou le jus franc du granit ?"},
-  {id:'octobre-3', d:'2027-10-28', ico:'🍁', t:'Retour de Bourgogne',
+  {id:'octobre-3', d:'2027-10-28', h:'20:26', ico:'🍁', t:'Retour de Bourgogne',
    x:"Quel sol t’a le plus parlé ce mois-ci ? Note-le : c’est exactement ce que les sommeliers appellent le terroir. En novembre, la leçon est douce : le sucre, sous toutes ses coutures."},
   /* — Novembre : le sucre — */
-  {id:'novembre-1', d:'2027-11-01', ico:'🍭', t:'La leçon la plus douce',
+  {id:'novembre-1', d:'2027-11-01', h:'09:58', ico:'🍭', t:'La leçon la plus douce',
    x:"La box de novembre arrive avec la leçon la plus utile du sans-alcool : le sucre. Sec, tendre, demi-sec, moelleux : trois verres, trois vérités. À tes papilles !"},
-  {id:'novembre-2', d:'2027-11-14', ico:'🍬', t:'Fruité ou sucré ?',
+  {id:'novembre-2', d:'2027-11-14', h:'15:44', ico:'🍬', t:'Fruité ou sucré ?',
    x:"Le piège du mois, à démasquer verre en main : un vin très fruité n’est pas un vin sucré. La confusion la plus classique de la dégustation, et ce mois-ci, tu ne te feras plus jamais avoir !"},
-  {id:'novembre-3', d:'2027-11-27', ico:'🕯️', t:'Presqu’un an…',
+  {id:'novembre-3', d:'2027-11-27', h:'20:11', ico:'🕯️', t:'Presqu’un an…',
    x:"Onze mois déjà, Gigi. Avant le grand final de décembre, dis-moi : la nuance entre fruité et sucré est-elle claire, maintenant ? Décembre sera majestueux, prépare ta plus belle table."},
   /* — Décembre 2027 : Bordeaux, le grand final — */
-  {id:'decembre-1', d:'2027-12-01', ico:'👑', t:'Le grand final !',
+  {id:'decembre-1', d:'2027-12-01', h:'10:01', ico:'👑', t:'Le grand final !',
    x:"La dernière box de l’année, et pas n’importe laquelle : Bordeaux, avec le premier vin de Bordeaux sans alcool de l’histoire. Un an de leçons se rassemble dans ces trois verres. Savoure chaque seconde."},
-  {id:'decembre-2', d:'2027-12-15', ico:'✦', t:'Ton examen de sommelier',
+  {id:'decembre-2', d:'2027-12-15', h:'15:25', ico:'✦', t:'Ton examen de sommelier',
    x:"Dernier jeu de l’année, proposé par ta bichette : reprends la méthode des cinq temps sur le grand rouge du mois, et compte les caudalies de la finale. Douze mois plus tard, tu ne dégustes plus comme en janvier. Prends-en de la fierté !"},
-  {id:'decembre-3', d:'2027-12-24', ico:'🎄', t:'Joyeux Noël, un an après',
+  {id:'decembre-3', d:'2027-12-24', h:'21:07', ico:'🎄', t:'Joyeux Noël, un an après',
    x:"Un an déjà. Le Prélude avait ouvert le bal, Bordeaux le referme, et ma surprise t’attend pour le réveillon : la boucle est bouclée. Joyeux Noël, Gigi, et merci pour cette année de dégustation, rien qu’à nous. Ta bichette."}
 ];
 function localDay(offset){
@@ -1696,7 +1697,7 @@ function localDay(offset){
 }
 function visibleNotifs(){
   const t = localDay(0);
-  return NOTIFS.filter(n=>n.d <= t).sort((a,b)=> a.d < b.d ? 1 : -1);
+  return NOTIFS.filter(n=>n.d <= t).sort((a,b)=> (a.d + (a.h || '')) < (b.d + (b.h || '')) ? 1 : -1);
 }
 function hasUnread(){
   const r = state.notifRead || [];
@@ -1716,6 +1717,11 @@ function notifDayLabel(d){
   if(d === localDay(-1)) return 'Hier';
   return new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
 }
+function notifTime(h){
+  const p = h.split(':');
+  const hh = parseInt(p[0], 10);
+  return p[1] === '00' ? hh + ' h' : hh + ' h ' + p[1];
+}
 function showNotifs(){
   markNotifsRead();
   const vis = visibleNotifs();
@@ -1726,7 +1732,7 @@ function showNotifs(){
     last = lbl;
     return head + `
       <div class="card notif-card rise">
-        <div class="notif-head"><span class="notif-ico">${n.ico}</span><div><div class="notif-t">${esc(n.t)}</div><div class="notif-from">de ta bichette 💌</div></div></div>
+        <div class="notif-head"><span class="notif-ico">${n.ico}</span><div><div class="notif-t">${esc(n.t)}</div><div class="notif-from">de ta bichette 💌</div></div><span class="notif-time">${n.h ? notifTime(n.h) : ''}</span></div>
         <p class="notif-x">${esc(n.x)}</p>
       </div>`;
   }).join('');
